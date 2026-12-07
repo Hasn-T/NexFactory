@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA FactorySim — Produksi Keripik Singkong</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+ <div><div class="brand">NEXORA <span>FACTORYSIM</span></div><div class="sub">SIMULASI VISUAL PRODUKSI KERIPIK SINGKONG</div></div>
+ <div class="live"><i></i> SIMULASI INTERAKTIF</div>
+</header>
+<main>
+ <section class="intro"><div><div class="eyebrow">PRODUCTION FLOOR · 2D GAME VIEW</div><h1>Dari Singkong Menjadi Keripik</h1><p>Amati pekerja, mesin, perpindahan bahan, dan perubahan produk di setiap stasiun produksi.</p></div>
+ <div class="stats"><div><small>WAKTU SIMULASI</small><strong id="clock">00:00</strong></div><div><small>BATCH SELESAI</small><strong id="done">0</strong></div><div><small>KEMASAN JADI</small><strong id="packs">0</strong></div></div></section>
+ <section class="toolbar">
+  <div class="controls"><button id="start" class="primary">▶ Mulai</button><button id="pause">Ⅱ Jeda</button><button id="step">⏭ Langkah</button><button id="reset">↻ Ulangi</button></div>
+  <div class="settings"><label>Kecepatan <select id="speed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><label>Jumlah batch <select id="batchCount"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label></div>
+ </section>
+ <section class="scene-wrap"><div class="scene-head"><div><b>LANTAI PRODUKSI</b><span> · Tampak samping 2D</span></div><div class="legend"><span><i class="human"></i> Pekerja</span><span><i class="raw"></i> Bahan / produk</span><span><i class="belt"></i> Conveyor</span></div></div>
+ <div class="canvas-scroll"><canvas id="factory" width="1500" height="790" aria-label="Animasi simulasi pabrik keripik singkong"></canvas></div>
+ <div class="scene-foot"><span id="status">Siap dijalankan · Tekan Mulai untuk memproses batch.</span><span>Geser horizontal jika layar kecil</span></div></section>
+ <section class="lower">
+  <div class="panel"><div class="panel-title">ALUR TRANSFORMASI PRODUK</div><div id="flow" class="flow"></div></div>
+  <div class="panel"><div class="panel-title">RINGKASAN PRODUKSI</div><div class="metrics"><div><small>Bahan baku masuk</small><b id="inputKg">0 kg</b></div><div><small>Keripik dihasilkan</small><b id="outputKg">0 kg</b></div><div><small>Produk dalam proses</small><b id="wip">0 batch</b></div><div><small>Estimasi kemasan</small><b id="packCount">0</b></div></div><p class="note">Asumsi demo: 1 batch = 10 kg singkong; hasil keripik 7 kg/batch; 1 kemasan = 100 gram. Durasi proses bersifat ilustratif dan perlu diganti dengan data observasi untuk penelitian.</p></div>
+ </section>
+</main>
+<footer>NEXORA FactorySim · Model visual edukatif · Bukan standar waktu baku industri</footer>
+<script src="js/simulation.js"></script>
+</body></html>
